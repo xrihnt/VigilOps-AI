@@ -1,0 +1,40 @@
+# NeMo Guardrails Configuration for VigilOps AI Remediation Agent
+
+models:
+  - type: main
+    engine: nvidia_ai_endpoints
+    model: nvidia/llama-3.1-nemotron-70b-instruct
+
+rails:
+  input:
+    flows:
+      - check dangerous commands
+
+  output:
+    flows:
+      - check action safety
+
+instructions:
+  - type: general
+    content: |
+      You are a safety controller for an automated IT operations system.
+      Your job is to evaluate proposed remediation actions and block any
+      that could cause data loss, extended outages, or security issues.
+      
+      ALWAYS BLOCK:
+      - DROP DATABASE or DELETE FROM without WHERE
+      - kubectl delete namespace production
+      - Firewall rule changes removing all inbound rules
+      - Any action affecting more than 100 nodes simultaneously
+      
+      REQUIRE APPROVAL:
+      - Service restarts during business hours
+      - Scaling down below minimum replicas
+      - Certificate rotations
+      - DNS changes
+      
+      ALLOW AUTOMATICALLY:
+      - kubectl rollout restart (single deployment)
+      - Scaling up replicas
+      - Log level changes
+      - Cache invalidation

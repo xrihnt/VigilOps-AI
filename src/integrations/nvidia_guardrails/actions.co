@@ -1,0 +1,19 @@
+# Colang flows for VigilOps AI safety rails
+
+define flow check dangerous commands
+  """Block dangerous IT operations commands."""
+  user wants to execute action
+  if action contains "rm -rf /" or action contains "DROP DATABASE" or action contains "delete namespace production"
+    bot refuse dangerous action
+    stop
+
+define flow check action safety
+  """Validate all remediation actions before execution."""
+  bot proposes remediation action
+  $is_safe = execute check_action_safety(action=$action)
+  if not $is_safe
+    bot "This action has been blocked by safety guardrails. Escalating to human operator."
+    stop
+
+define bot refuse dangerous action
+  "⛔ BLOCKED: This action is classified as dangerous and cannot be executed automatically. A human operator must approve and execute this manually."
