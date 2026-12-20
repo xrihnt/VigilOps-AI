@@ -1,10 +1,9 @@
-<div align="center">
+ <div align="center">
 
 # 🤖 VigilOps AI
 
 **Multimodal Enterprise IT Operations Agent — Powered by NVIDIA Agentic AI Stack**
 
-<a href="#-track-a-agentic-workflows">🏆 Track A</a> •
 <a href="#-architecture">🏗️ Architecture</a> •
 <a href="#-quick-start">🚀 Quick Start</a> •
 <a href="#-demo">🎬 Demo</a> •
@@ -24,12 +23,11 @@
 
 ---
 
-## 🎯 Track A: Agentic Workflows
-
-> **India Agentic AI Open Hackathon 2026** | NVIDIA × OpenACC  
-> **June 26 – July 25, 2026** | **Final: Bangalore, July 24–25**
+## 🎯 Overview
 
 VigilOps AI is a **multi-agent AIOps system** that autonomously detects, diagnoses, and resolves enterprise IT incidents using multimodal inputs (logs, metrics, screenshots, voice alerts) — built on NVIDIA's agentic AI stack.
+
+It combines intelligent monitoring, root cause analysis, automated remediation, and incident communication into a unified, guardrailed workflow.
 
 ---
 
@@ -133,11 +131,11 @@ docker-compose up -d
 
 A telecom core network node shows sudden packet loss at 3 AM.
 
-1. **Sentinel Agent** detects anomaly in Grafana dashboard (vision) + Prometheus alert
-2. **Diagnostics Agent** correlates with syslogs → identifies BGP route flap from recent config change
-3. **Remediation Agent** auto-reverts network config via Ansible playbook (with human-approval guardrail)
-4. **Communication Agent** generates RCA report + voice-calls NOC lead with context
-5. **Orchestrator** validates service recovery → closes incident → updates knowledge base
+1. **Sentinel Agent** detects anomaly in Grafana dashboard (vision) + Prometheus alert.
+2. **Diagnostics Agent** correlates with syslogs → identifies BGP route flap from recent config change.
+3. **Remediation Agent** auto-reverts network config via Ansible playbook (with human-approval guardrail).
+4. **Communication Agent** generates RCA report + voice-calls NOC lead with context.
+5. **Orchestrator** validates service recovery → closes incident → updates knowledge base.
 
 > **Result:** MTTR reduced from **4 hours → 12 minutes** 🚀
 
@@ -168,7 +166,7 @@ VigilOps-AI/
 │   └── k8s/                   # Kubernetes manifests
 ├── docs/
 │   ├── architecture/          # Architecture diagrams
-│   └── pitch-deck/            # Hackathon presentation
+│   └── pitch-deck/            # Project presentation
 ├── scripts/                   # Setup & utility scripts
 ├── examples/                  # Example configurations
 └── data/                      # Sample data for demos
@@ -192,21 +190,13 @@ VigilOps-AI/
 
 ---
 
-## 🏆 Hackathon Submission
+## ⭐ Key Differentiators
 
-| Field | Details |
-|-------|---------|
-| **Track** | A — Agentic Workflows |
-| **Team** | Arihant Jain |
-| **Event** | India Agentic AI Open Hackathon 2026 (NVIDIA × OpenACC) |
-
-### Key Differentiators
-
-1. **🖼️ "Eyes on the Dashboard"** — Vision agent reads Grafana screenshots (no API integration needed)
-2. **🛡️ Self-Healing with Safety** — NeMo Guardrails ensures no destructive action without approval
-3. **🧠 Incident Memory** — RAG over past incidents for faster diagnosis
-4. **🗣️ Voice-First Escalation** — RIVA-powered voice call to on-call with full context
-5. **📡 Telecom Domain Focus** — Optimized for network operations (BGP, MPLS, 5G core)
+1. **🖼️ Eyes on the Dashboard** — Vision agent reads Grafana screenshots (no API integration needed).
+2. **🛡️ Self-Healing with Safety** — NeMo Guardrails ensures no destructive action without approval.
+3. **🧠 Incident Memory** — RAG over past incidents for faster diagnosis.
+4. **🗣️ Voice-First Escalation** — RIVA-powered voice call to on-call with full context.
+5. **📡 Telecom Domain Focus** — Optimized for network operations (BGP, MPLS, 5G core).
 
 ---
 
@@ -224,7 +214,9 @@ VigilOps-AI/
 
 ## 🤝 Contributing
 
-This project is under active development for the hackathon. Contributions welcome!
+This project is under active development.
+
+Contributions are welcome!
 
 ```bash
 # Run tests
@@ -244,7 +236,8 @@ MIT License — see [LICENSE](LICENSE) for details.
 
 ## 👤 Author
 
-**Arihant Jain** — [@xrihnt](https://github.com/xrihnt)  
+**Arihant Jain** — [@xrihnt](https://github.com/xrihnt)
+
 Project Author | VigilOps AI
 
 ---
